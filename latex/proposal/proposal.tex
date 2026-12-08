@@ -1,0 +1,87 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[style = numeric, maxcitenames = 1, uniquelist=false, sorting = none, abbreviate = true, doi = true, backend = biber]{biblatex}
+\usepackage[lmargin = 1.5cm, rmargin = 1.5cm, tmargin = 2.5cm, bmargin = 2.5cm]{geometry}
+\usepackage[onehalfspacing]{setspace}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{times}
+\usepackage{csquotes}
+\usepackage[UKenglish]{babel}
+\usepackage[textsize=tiny]{todonotes}
+\usepackage[acronym]{glossaries}
+\usepackage{soul} % for command \hl
+\usepackage{pdfpages} % to insert pdf docs
+\usepackage{csvsimple} % to import .csv files as tables
+\usepackage{siunitx}
+\usepackage{tikz}
+\usepackage{caption} 
+\usepackage{float}
+\captionsetup[table]{skip=10pt} % more space between table and caption
+
+\AtBeginBibliography{\small}
+\addbibresource{references.bib}
+
+\setlength{\parindent}{0cm}
+\setlength{\marginparwidth}{3.5cm} % make todonotes wider
+\newcommand{\todoleft}[1]{{\reversemarginpar \todo{#1}}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{Using Computational Mechanics to study LLM complexity and generalisation.}
+\author{Lukas Prader}
+
+\begin{document}
+\maketitle
+
+\section{Background and Motivation}
+Large Language Models (LLMs) have shown remarkable capabilities in natural language processing and have been developed to perform a wide range of tasks.
+Understanding their ability to generalise across different domains has been an active area of research, with compression being linked to model capability by scholars and frontier LLM companies~\autocite{qiuRequentialCodingPushing2026, pachocki2026perplexity}.
+One line of research has focused on developing upper bounds on the generalisation errors of LLMs using PAC-Bayes theory~\autocite{hellstromGeneralizationBoundsPerspectives2025}.
+Requential coding~\autocite{qiuRequentialCodingPushing2026}, where a model is encoded via a teacher model selecting the training samples drawn from the distribution of a student model, has been proposed as a method to quantify the generalisation capabilities of LLMs and provide generalisation bounds.
+It has also, together with prequential coding~\autocite{dawidPresentPositionPotential1984} been shown to give rise to a new measure of complexity called \textit{epiplexity}~\autocite{finziEntropyEpiplexityRethinking2026}, aiming to quantify the amount of ``learnable information'' in a dataset.
+A recent preprint has shown that transformer LLMs can be analysed as finite order Markov chains, order determined by the context length, also providing a generalisation bound~\autocite{zekriLargeLanguageModels2025}.
+
+Computational mechanics~\autocite{shaliziComputationalMechanicsPattern2001} is a framework for studying the structure and complexity of stochastic processes and describing them via $\epsilon$-machines, which are the minimal causal state representation of stochastic processes.
+A large body of work has been built around the $\epsilon$-machine framework, including algorithms for inferring $\epsilon$-machines from data~\autocite{shaliziBlindConstructionOptimal2004} and a classification of different types of stochastic processes based on their convergence properties in the block entropy curve, for example finite order Markov Chains and Hidden Markov Models~\autocite{crutchfieldRegularitiesUnseenRandomness2003}.
+Furthermore, the quantity of \textit{excess entropy} also quantifies the complexity / stored information of the stochastic process.
+
+Given the connection between LLMs and finite order Markov chains, and the $\epsilon$-machine framework providing strong mathematical tools to study these processes and the complexity of infering them from data, it is natural to ask whether the $\epsilon$-machine framework can be used to study LLMs and their generalisation capabilities, which has not been done yet.
+
+\section{Proposed Research}
+This project would investigate the usefullness of the $\epsilon$-machine framework to study LLMs and their generalisation capabilities, aiming to provide a new perspective or even new generalisation bounds for LLMs.
+
+\subsection{Estimating block entropy curves for (small) LLMs}
+There has been work showing that the entropy rate of LLMs differs from natural language and between models~\autocite{scharringhausenEntropyLargeLanguage2026}.
+Block entropy curves can differ in how they converge to the entropy rate, even if their final rates are the same.
+This would be related to the underlying structure of the models used.
+In a first step, entropy curves would be estimated for small opensource LLMs to investigate potential differences.
+The estimation would be done using NSB~\autocite{NIPS2001_d46e1fcf} to mitigate the bias of the naive estimator, and the convergence properties of the curves would be analysed.
+From this, multiple quantities from computational mechanics could be extrtacted and compared between models already.
+Depending on the difficulty of estimating curves for models with large context lengths, these estimations could be expanded to larger ``state of the art'' models.
+
+\subsection{Formalising PAC-Bayes bounds using $\epsilon$-machines}
+Given the connection between LLMs and finite order Markov chains, one could use established bounds on the size of $\epsilon$-machines for a given order to bound the structural complexity of the model.
+The finite order in the entropy curve also translates into fixed potential error due to missing higher order dependencies, which could be used to formalise PAC-Bayes bounds for LLMs.
+After literature review, the project would investigate how exactly computational mechanics allows to formalize PAC-Bayes bounds for LLMs and their limitations.
+Results would be compared to existing bounds in the literature, i.e. those from~\autocite{zekriLargeLanguageModels2025,qiuRequentialCodingPushing2026}.
+
+With Causal State Splitting Reconstruction~\autocite{shaliziBlindConstructionOptimal2004}, there also exists an algorithm to iteratively build $\epsilon$-machines from data which also has established conditions on convergence and expected prediction error.
+Any obtained and compared bounds could also be further investigated for uniform tightness via estimability, as proposed in~\autocite{gastparWhichAlgorithmsHave2025}.
+
+\subsection{Training small transformers to show PAC bound performance}
+In a final step, small transformers would be trained to show how the established bounds hold in practice.
+Using datasets like the American National Corpus~\autocite{reppenrandiAmericanNationalCorpus2005} would allow for comparability to previous work~\autocite{scharringhausenEntropyLargeLanguage2026} and also give the possibility to estimate entropy curves for the dataset and show potential differences.
+
+\section{Timeline}
+Aiming to be presented at the end of sp4 2027, the following preliminary timeline is proposed:
+\begin{itemize}
+    \item January: Literature review, implementation of entropy curve estimation and estimation for small opensource LLMs.
+    \item February: Analysis of first estimation results, extraction of quantities from computational mechanics, and comparison between models. Start of literature review on combining PAC Bayes bounds and $\epsilon$-machines.
+    \item March: Investigation of formalisation of PAC Bayes bounds and potential universal tightness.
+    \item April: Training of small transformers to show/compare PAC bound performance.
+    \item May: Writing and finalisation, presentation in early June.
+\end{itemize}
+
+\printbibliography[]
+
+\end{document}
