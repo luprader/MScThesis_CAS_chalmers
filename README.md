@@ -1,8 +1,8 @@
-# Python project template
+# Using Computational Mechanics to study LLM complexity and generalisation
 
-Authors:
+Author: Lukas Prader
 
-Explain what the project is about and any other things users may need to know.
+This repository holds the code and files for my master thesis.
 
 ## Project setup and management with uv
 https://docs.astral.sh/uv/

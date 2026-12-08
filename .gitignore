@@ -1,1 +1,8 @@
 .venv
+
+latex/*
+
+# Whitelist
+!latex/proposal/proposal.tex
+!latex/proposal/proposal.pdf
+!latex/proposal/references.bib
