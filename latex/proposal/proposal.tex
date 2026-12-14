@@ -33,53 +33,98 @@
 \begin{document}
 \maketitle
 
-\section{Background and Motivation}
-Large Language Models (LLMs) have shown remarkable capabilities in natural language processing and have been developed to perform a wide range of tasks.
-Understanding their ability to generalise across different domains has been an active area of research, with compression being linked to model capability by scholars and frontier LLM companies~\autocite{qiuRequentialCodingPushing2026, pachocki2026perplexity}.
-One line of research has focused on developing upper bounds on the generalisation errors of LLMs using PAC-Bayes theory~\autocite{hellstromGeneralizationBoundsPerspectives2025}.
-Requential coding~\autocite{qiuRequentialCodingPushing2026}, where a model is encoded via a teacher model selecting the training samples drawn from the distribution of a student model, has been proposed as a method to quantify the generalisation capabilities of LLMs and provide generalisation bounds.
-It has also, together with prequential coding~\autocite{dawidPresentPositionPotential1984} been shown to give rise to a new measure of complexity called \textit{epiplexity}~\autocite{finziEntropyEpiplexityRethinking2026}, aiming to quantify the amount of ``learnable information'' in a dataset.
-A recent preprint has shown that transformer LLMs can be analysed as finite order Markov chains, order determined by the context length, also providing a generalisation bound~\autocite{zekriLargeLanguageModels2025}.
+\section{Motivation}
+Large Language Models (LLMs) have shown remarkable capabilities in natural language processing and have been developed to perform a wide range of tasks, with model size being a large factor in recent performance gains.
+Frameworks like computational mechanics~\autocite{shaliziComputationalMechanicsPattern2001} provide a range of information-theoretic tools to study the complexity of stochastic processes and can be used to study LLMs.
+Based on the block entropy curve, which describes the entropy of increasing sequences of tokens, and quantities derived from it such as excess entropy, I will investigate how quantities from computational mechanics relate to the size and performance of LLMs and if they can be used to derive performance guarantees for unseen data.
+The thesis will be supervised by Prof. Giuseppe Durisi at the Department of Electrical Engineering at Chalmers University of Technology.
 
-Computational mechanics~\autocite{shaliziComputationalMechanicsPattern2001} is a framework for studying the structure and complexity of stochastic processes and describing them via $\epsilon$-machines, which are the minimal causal state representation of stochastic processes.
-A large body of work has been built around the $\epsilon$-machine framework, including algorithms for inferring $\epsilon$-machines from data~\autocite{shaliziBlindConstructionOptimal2004} and a classification of different types of stochastic processes based on their convergence properties in the block entropy curve, for example finite order Markov Chains and Hidden Markov Models~\autocite{crutchfieldRegularitiesUnseenRandomness2003}.
-Furthermore, the quantity of \textit{excess entropy} also quantifies the complexity / stored information of the stochastic process.
 
-Given the connection between LLMs and finite order Markov chains, and the $\epsilon$-machine framework providing strong mathematical tools to study these processes and the complexity of infering them from data, it is natural to ask whether the $\epsilon$-machine framework can be used to study LLMs and their generalisation capabilities, which has not been done yet.
+\section{Background}
+\begin{itemize}
+    \item {\textbf{Computational Mechanics.}
+    The framework studies the structure and complexity of stochastic processes and describes them via $\epsilon$-machines, which are the minimal causal state representation of stochastic processes.
+    A large body of work has been built around the $\epsilon$-machine, including a classification of different types of stochastic processes based on their convergence properties in the block entropy $H(L)$, for example finite order Markov Chains and Hidden Markov Models~\autocite{crutchfieldRegularitiesUnseenRandomness2003}.
+    From the block entropy, quantities like the entropy rate $h_\mu$ and entropy gain $h_L$ can be derived.
+    Furthermore, the excess entropy $E = \sum_{L \geq 1} (h_L - h_\mu)$ quantifies the  memory/stored information of the stochastic process and is bounded by the statistical complexity $C_\mu$ which is the average uncertainty about the current state of the process.
+    }
+
+    \item {\textbf{Entropy and natural language.}
+    The distribution of natural language has been measured to follow a power law~\autocite{anishchenkoPowerLawDistributions1994}, with the excess entropy thus suggested to be infinite~\autocite{crutchfieldRegularitiesUnseenRandomness2003}.
+    The Santa Fe process described in~\autocite{debowskiVocabularyGrammarBasedCodes2011} is a non-ergodic process which can be seen as a model of language where statements $X_i$ contain facts $Z_i$ of an infinite random object.
+    Work has also shown that the entropy rates of natural language and LLMs differ~\autocite{scharringhausenEntropyLargeLanguage2026}.
+    }
+
+    \item {\textbf{Generalisation bounds for LLMs.}
+    Classic generalizarion bounds using VC-dimension and Rademacher complexity have been shown to be vacuous for LLMs~\autocite{lotfiNonVacuousGeneralizationBounds2024}.
+    Requential coding~\autocite{qiuRequentialCodingPushing2026}, where a model is encoded via a teacher model selecting the training samples drawn from the distribution of a student model, has been proposed as a method to quantify the generalisation capabilities of LLMs and provide generalisation bounds.
+    A recent preprint has shown that transformer LLMs can be analysed as finite order Markov chains, order determined by the context length, also providing a generalisation bound using Marton couplings~\autocite{zekriLargeLanguageModels2025}.
+    In general PAC-Bayes bounds have been investigated for their potential in providing bounds for machine learning algorithms~\autocite{hellstromGeneralizationBoundsPerspectives2025}.
+    }
+
+    \item { \textbf{Quantities of complexity for LLMs.}
+    Prequential coding~\autocite{dawidPresentPositionPotential1984}, by estimating the area between the training loss curve and its final value, has been used to define a new measure of complexity called epiplexity~\autocite{finziEntropyEpiplexityRethinking2026}, the amount of information extracted by a computationally bounded learner.
+    It is stated that epiplexity relates to excess entropy in the case of unlimited computation.
+    }
+
+\end{itemize}
 
 \section{Proposed Research}
-This project would investigate the usefullness of the $\epsilon$-machine framework to study LLMs and their generalisation capabilities, aiming to provide a new perspective or even new generalisation bounds for LLMs.
 
-\subsection{Estimating block entropy curves for (small) LLMs}
-There has been work showing that the entropy rate of LLMs differs from natural language and between models~\autocite{scharringhausenEntropyLargeLanguage2026}.
-Block entropy curves can differ in how they converge to the entropy rate, even if their final rates are the same.
-This would be related to the underlying structure of the models used.
-In a first step, entropy curves would be estimated for small opensource LLMs to investigate potential differences.
-The estimation would be done using NSB~\autocite{NIPS2001_d46e1fcf} to mitigate the bias of the naive estimator, and the convergence properties of the curves would be analysed.
-From this, multiple quantities from computational mechanics could be extrtacted and compared between models already.
-Depending on the difficulty of estimating curves for models with large context lengths, these estimations could be expanded to larger ``state of the art'' models.
+\subsection{Entropy curves of small open models\label{q1}}
+Since a model outputs a distribution over the next token given a context, the entropy for increasing context lengths can be calculated directly, giving access to the block entropy curve and thus quantities from computational mechanics.
+I will compute, for GPT-2 small~\autocite{radfordLanguageModelsAre} and three sizes of the Pythia suite~\autocite{bidermanPythiaSuiteAnalyzing2023}:
+\begin{enumerate}
+    \item the block entropy curve and its cross-entropy curve on a held-out text dataset (e.g. from the American National Corpus~\autocite{reppenrandiAmericanNationalCorpus2005}),
+    \item for the Pythia models, the same curves for several checkpoints during training,
+    \item the block entropy and cross entropy curves after quantizing the weights to 8, 4 and 3 bits using two methods:
+    \begin{itemize}
+        \item Round-to-nearest, with symmetric scales per output channel at 8 bits and per group of 128 weights at 4 and 3 bits.
+        \item GPTQ~\autocite{frantarGPTQAccuratePostTraining2023}, the standard method in practice, with the same grid and groups, calibrated on generic text disjoint from the evaluation text. In one extra run, I will calibrate on text that the model itself generated, to see how much the choice of calibration text changes the curves.
+    \end{itemize}
+\end{enumerate}
 
-\subsection{Formalising PAC-Bayes bounds using $\epsilon$-machines}
-Given the connection between LLMs and finite order Markov chains, one could use established bounds on the size of $\epsilon$-machines for a given order to bound the structural complexity of the model.
-The finite order in the entropy curve also translates into fixed potential error due to missing higher order dependencies, which could be used to formalise PAC-Bayes bounds for LLMs.
-After literature review, the project would investigate how exactly computational mechanics allows to formalize PAC-Bayes bounds for LLMs and their limitations.
-Results would be compared to existing bounds in the literature, i.e. those from~\autocite{zekriLargeLanguageModels2025,qiuRequentialCodingPushing2026}.
+\subsection{Training small transformers on processes of known structure \label{q2}}
+Transformers of four different sizes will be trained on synthetic datasets generated from stochastic processes of known structure, namely the golden mean and even process, random unifilar hidden Markov models of finite order and the Santa Fe process.
+During training, the block entropy curves as well as the training-loss curves will be recorded, and the excess entropy and entropy rate of the trained model will be compared to the known excess entropy and entropy rate of the process.
+From this, it will be possible to relate the required model size for a given target accuracy of $E$ and $h_\mu$ to the complexity of the process.
+From the loss curves, the prequential estimate of epiplexity will be calculated and compared to the excess entropy of the model and process.
 
-With Causal State Splitting Reconstruction~\autocite{shaliziBlindConstructionOptimal2004}, there also exists an algorithm to iteratively build $\epsilon$-machines from data which also has established conditions on convergence and expected prediction error.
-Any obtained and compared bounds could also be further investigated for uniform tightness via estimability, as proposed in~\autocite{gastparWhichAlgorithmsHave2025}.
+\subsection{A theoretical result on performance guarantees\label{q3}}
+Depending on the results of the previous two sections, I will additionally formalize one of the following theoretical results:
 
-\subsection{Training small transformers to show PAC bound performance}
-In a final step, small transformers would be trained to show how the established bounds hold in practice.
-Using datasets like the American National Corpus~\autocite{reppenrandiAmericanNationalCorpus2005} would allow for comparability to previous work~\autocite{scharringhausenEntropyLargeLanguage2026} and also give the possibility to estimate entropy curves for the dataset and show potential differences.
+\begin{itemize}
+\item{ \textbf{A PAC-Bayes bound for dependent tokens}.
+    The Markovian bound of~\autocite{zekriLargeLanguageModels2025} holds for a model chosen independently of the observed training data.
+    I will derive a PAC-Bayes version, with a prior over models and the mixing matrix $\Gamma$
+    of a Marton coupling, and evaluate it on those transformers trained in (\ref{q2}) where $\Gamma$ can be computed.
+}
+
+\item{ \textbf{A learning curve bound for $\epsilon$-machines.}
+    For a Bayesian learner over $\epsilon$-machines with $k$ states and the same prior, I will bound the expected excess log loss after $T$ tokens, described in~\autocite{bialekPredictabilityComplexityLearning2001}, in terms of $k$ and the alphabet size, and compare it with the learning curves measured in (\ref{q2}).
+}
+\end{itemize}
 
 \section{Timeline}
 Aiming to be presented at the end of sp4 2027, the following preliminary timeline is proposed:
 \begin{itemize}
-    \item January: Literature review, implementation of entropy curve estimation and estimation for small opensource LLMs.
-    \item February: Analysis of first estimation results, extraction of quantities from computational mechanics, and comparison between models. Start of literature review on combining PAC Bayes bounds and $\epsilon$-machines.
-    \item March: Investigation of formalisation of PAC Bayes bounds and potential universal tightness.
-    \item April: Training of small transformers to show/compare PAC bound performance.
+    \item January: Literature review, implementation of code for calculating entropy curves (\ref{q1}).
+    \item February: Implementation of training and evaluation code for (\ref{q2}).
+    \item March: Training and evaluation (\ref{q2}), decision on the theoretical result to pursue (\ref{q3}).
+    \item April: Work on (\ref{q3}), evaluation on the results from (\ref{q2}).
     \item May: Writing and finalisation, presentation in early June.
+\end{itemize}
+
+
+\section{Expected results}
+After working on the proposed areas, I will have obtained multiple results using computational mechanics to study LLMs:
+
+\begin{itemize}
+    \item Exact entropy curves for a set of LLMs, including checkpoints during training and for different quantizations.
+    This will give information about how entropy curves form during training and which regimes are affected by quantization.
+    \item A set of points mapping the complexity of a stochastic process and the required model size to achieve a given accuracy in excess entropy and entropy rate.
+    \item A comparison between the prequential estimate of epiplexity and the excess entropy of trained transformers.
+    \item A theoretical result applied to the numerical results from (\ref{q2}).
 \end{itemize}
 
 \printbibliography[]
