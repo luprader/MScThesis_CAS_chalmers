@@ -49,15 +49,15 @@ The thesis will be supervised by Prof. Giuseppe Durisi at the Department of Elec
     Furthermore, the excess entropy $E = \sum_{L \geq 1} (h_L - h_\mu)$ quantifies the  memory/stored information of the stochastic process and is bounded by the statistical complexity $C_\mu$ which is the average uncertainty about the current state of the process.
     }
 
-    \item {\textbf{Entropy and natural language.}
+    \item {\textbf{Entropy of natural language.}
     The distribution of natural language has been measured to follow a power law~\autocite{anishchenkoPowerLawDistributions1994}, with the excess entropy thus suggested to be infinite~\autocite{crutchfieldRegularitiesUnseenRandomness2003}.
-    The Santa Fe process described in~\autocite{debowskiVocabularyGrammarBasedCodes2011} is a non-ergodic process which can be seen as a model of language where statements $X_i$ contain facts $Z_i$ of an infinite random object.
+    The Santa Fe process described in~\autocite{debowskiVocabularyGrammarBasedCodes2011} is a non-ergodic process which can be seen as a model of language where statements $X_i$ contain facts $Z_i$ of an infinite random object, with positions of the facts sampled from Zipf's law.
+    Zipf's law has been shown to give rise to the neural scaling law by example of the Santa Fe process~\autocite{debowskiZipfsLawNeural2026}.
     Work has also shown that the entropy rates of natural language and LLMs differ~\autocite{scharringhausenEntropyLargeLanguage2026}.
     }
 
     \item {\textbf{Generalisation bounds for LLMs.}
     Classic generalizarion bounds using VC-dimension and Rademacher complexity have been shown to be vacuous for LLMs~\autocite{lotfiNonVacuousGeneralizationBounds2024}.
-    Requential coding~\autocite{qiuRequentialCodingPushing2026}, where a model is encoded via a teacher model selecting the training samples drawn from the distribution of a student model, has been proposed as a method to quantify the generalisation capabilities of LLMs and provide generalisation bounds.
     A recent preprint has shown that transformer LLMs can be analysed as finite order Markov chains, order determined by the context length, also providing a generalisation bound using Marton couplings~\autocite{zekriLargeLanguageModels2025}.
     In general PAC-Bayes bounds have been investigated for their potential in providing bounds for machine learning algorithms~\autocite{hellstromGeneralizationBoundsPerspectives2025}.
     }
@@ -86,6 +86,7 @@ I will compute, for GPT-2 small~\autocite{radfordLanguageModelsAre} and three si
 
 \subsection{Training small transformers on processes of known structure \label{q2}}
 Transformers of four different sizes will be trained on synthetic datasets generated from stochastic processes of known structure, namely the golden mean and even process, random unifilar hidden Markov models of finite order and the Santa Fe process.
+The simulation of the latter would reference~\autocite{hutterLearningCurveTheory2021}.
 During training, the block entropy curves as well as the training-loss curves will be recorded, and the excess entropy and entropy rate of the trained model will be compared to the known excess entropy and entropy rate of the process.
 From this, it will be possible to relate the required model size for a given target accuracy of $E$ and $h_\mu$ to the complexity of the process.
 From the loss curves, the prequential estimate of epiplexity will be calculated and compared to the excess entropy of the model and process.
